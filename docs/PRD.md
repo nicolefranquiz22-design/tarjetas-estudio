@@ -36,12 +36,14 @@ Definición estética base para el clon (Sprint 1) y la interfaz definitiva de l
 
 | Elemento | Especificación |
 | --- | --- |
-| Concepto visual | **Cuaderno táctil / Focus Study**: superficie calmada, cálida y sin ruido visual que evoca fichas de estudio físicas sobre papel. |
-| Fondo principal | Papel cálido `#fdfbf7` (con tarjetas en blanco cálido y bordes sutiles de contraste suave). |
-| Color primario (acento / acción) | Terracota `#c2410c` para botones principales, indicadores activos y acciones clave. |
-| Color secundario (dominio / éxito) | Verde salvia `#15803d` para tarjetas dominadas, progreso positivo y confirmaciones. |
-| Tipografía | **Serif** para términos, conceptos y títulos de tarjetas (legibilidad de lectura profunda); **Sans-serif** limpia para controles, métricas y metadatos. |
-| Navegación | **Barra superior tipo cápsula** (*pill navbar*) centrada/flotante con accesos directos a Mazos, Repasar y Progreso, adaptable a móvil (375 px) y escritorio (1280 px). |
+| Concepto visual | **Cuaderno táctil / Focus Study (estética morada limpia)**: superficie serena, moderna y femenina sin ruido visual, con fichas táctiles sobre fondo lavanda. |
+| Fondo principal y tarjetas | Lavanda muy suave `#faf7ff`, tarjetas blanco puro `#ffffff`, bordes lila tenue `#e9d5ff` y sombras violeta suaves (`rgba(126, 34, 206, 0.08)`). |
+| Color primario (acento / acción) | Morado ciruela vibrante `#7e22ce` (hover `#6b21a8`) para botones principales, enlaces activos y acentos. |
+| Color secundario (detalles / chips) | Rosa malva `#db2777` (texto AA `#9d174d`) sobre fondos rosados claros `#fce7f3` para badges, chips y detalles. |
+| Color de éxito (dominio / progreso) | Esmeralda suave `#059669` (texto/botón AA `#047857` / `#065f46`) sobre menta claro `#d1fae5` para tarjetas dominadas y barras de progreso. |
+| Texto | Morado carbón oscuro `#2e1065` para texto principal y morado profundo `#581c87` para texto secundario (contraste > 4.5:1 AA/AAA). |
+| Tipografía | **Serif** (`Georgia, serif`) para términos, conceptos y títulos de tarjetas; **Sans-serif** del sistema para controles, métricas y metadatos. |
+| Navegación | **Barra superior flotante tipo cápsula** (*pill navbar*) con 3 accesos directos (`Mazos`, `Estudiar`, `Crear`), ícono SVG + etiqueta corta y estado activo claro, adaptable a móvil (375 px) y escritorio (1280 px). |
 | Interacción táctil | Animación suave de giro 3D (*flip*) al tocar o pulsar `Espacio`, y atajos de teclado para calificar dominio sin levantar las manos. |
 
 ## 5. Alcance del MVP e historias principales
@@ -75,9 +77,9 @@ Seguimiento de historias del curso adaptadas a **FlashMente**:
 - [x] **H0.3 · PRD de mi producto:** Documento `docs/PRD.md` completado con problema, identidad visual (*Cuaderno táctil / Focus Study*), alcance del MVP, historias y modelo de datos de 5 tablas para PostgreSQL.
 
 #### Sprint 1 — Ingeniería inversa y clon táctil
-- [ ] **H1.1 · Análisis del sitio de referencia:** Analizar Quizlet con DevTools y documentar al menos 10 hallazgos y capturas en `docs/ingenieria-inversa.md`.
-- [ ] **H1.2 · Recrear 3 pantallas clave:** Construir inicio, listado de mazos y vista de estudio/detalle de FlashMente en `clon/` (HTML, CSS y JS puro, *responsive* en 375 px y 1280 px).
-- [ ] **H1.3 · Tres mejoras al original:** Detectar y corregir 3 problemas de accesibilidad, rendimiento o UX frente al sitio original con evidencia Lighthouse antes y después.
+- [x] **H1.1 · Análisis del sitio de referencia:** Analizar Quizlet con DevTools y documentar al menos 10 hallazgos y capturas en `docs/ingenieria-inversa.md`.
+- [x] **H1.2 · Recrear 3 pantallas clave:** Construir inicio, listado de mazos y vista de estudio/detalle de FlashMente en `clon/` (HTML, CSS y JS puro, *responsive* en 375 px y 1280 px).
+- [x] **H1.3 · Tres mejoras al original:** Detectar y corregir 3 problemas de accesibilidad, rendimiento o UX frente al sitio original con evidencia Lighthouse antes y después.
 
 #### Sprint 2 — Arquitectura, TypeScript y PostgreSQL
 - [ ] **H2.1 · Screaming architecture:** Organizar `src/` por funcionalidades de FlashMente (`decks`, `cards`, `tags`, `sessions`, `auth`, `reports`), actualizar `docs/arquitectura.md` y mantener `architecture.test.ts` en verde.
@@ -127,7 +129,7 @@ Cada funcionalidad del alcance vive en su propia carpeta en `src/`, con su `*.mo
 
 - *Responsive*, móvil primero (probado en 375 px y 1280 px).
 - Lighthouse ≥ 90 en Accesibilidad y Buenas prácticas.
-- Contraste AA verificado en la paleta Cuaderno táctil (`#fdfbf7`, `#c2410c`, `#15803d` y texto oscuro legible).
+- Contraste AA verificado en la paleta morada (`#faf7ff`, `#7e22ce`, `#db2777` / `#9d174d`, `#059669` / `#047857` y texto `#2e1065` / `#581c87`).
 - 0 errores en la consola del navegador.
 - Consultas SQL escritas a mano y parametrizadas (`$1`, `$2`) en PostgreSQL, sin ORM.
 - Validación de toda entrada HTTP con Zod y códigos de estado apropiados.
@@ -193,7 +195,7 @@ erDiagram
 - `users`: `email` y `username` con restricción `UNIQUE NOT NULL`.
 - `decks`: `user_id REFERENCES users(id) ON DELETE CASCADE`, `title TEXT NOT NULL`, `is_public BOOLEAN NOT NULL DEFAULT false`.
 - `cards`: `deck_id REFERENCES decks(id) ON DELETE CASCADE`, `term TEXT NOT NULL`, `definition TEXT NOT NULL`, `mastery_level SMALLINT NOT NULL DEFAULT 0 CHECK (mastery_level BETWEEN 0 AND 5)`, `times_reviewed INTEGER NOT NULL DEFAULT 0 CHECK (times_reviewed >= 0)`, `times_correct INTEGER NOT NULL DEFAULT 0 CHECK (times_correct >= 0 AND times_correct <= times_reviewed)`.
-- `tags`: `name TEXT UNIQUE NOT NULL`, `color TEXT NOT NULL DEFAULT '#c2410c'`.
+- `tags`: `name TEXT UNIQUE NOT NULL`, `color TEXT NOT NULL DEFAULT '#7e22ce'`.
 - `deck_tags`: clave primaria compuesta `PRIMARY KEY (deck_id, tag_id)` con `ON DELETE CASCADE` en ambas claves foráneas.
 
 > Nota de evolución: si en sprints avanzados se requiere historial detallado por sesión (duración y fecha de cada práctica), se puede incorporar una tabla adicional `study_sessions` mediante una migración nueva.
@@ -211,4 +213,4 @@ Motor de repaso adaptativo y gestión eficiente de grandes volúmenes de tarjeta
 - **Accesibilidad de la animación *flip*:** garantizar soporte para `prefers-reduced-motion` y lectores de pantalla al voltear tarjetas.
 - **Consistencia del dominio ante recargas:** decidir si cada calificación en modo repaso persiste inmediatamente vía `PATCH /api/cards/:id/review` o se sincroniza en lote con respaldo local ante cierres inesperados.
 - **Diseño de intervalos de repaso:** definir en el Sprint 3 la tabla exacta de intervalos de `next_review_at` según `mastery_level` (0 a 5).
-- **Contraste de la paleta:** validar con Lighthouse que el terracota `#c2410c` y el verde salvia `#15803d` sobre `#fdfbf7` superen el ratio de contraste AA (≥ 4.5:1) para texto normal.
+- **Contraste de la paleta:** validar con Lighthouse que todos los textos y botones sobre `#faf7ff`, `#ffffff`, `#fce7f3` y `#d1fae5` mantengan contraste AA (≥ 4.5:1).
