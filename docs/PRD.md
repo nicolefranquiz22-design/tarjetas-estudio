@@ -87,7 +87,7 @@ Seguimiento de historias del curso adaptadas a **FlashMente**:
 - [ ] **H2.3 · Build de producción:** Generar y verificar el empaquetado de producción en `dist/` con Vite en la integración continua.
 - [ ] **H2.4 · TypeScript estricto y tipos compartidos:** Definir contratos tipados con Zod en `*.model.ts` en modo `strict` y sin `any`.
 - [ ] **H5.1 · API REST de mi entidad principal:** Implementar los endpoints CRUD de mazos/tarjetas en Express con validación Zod y pruebas de integración.
-- [ ] **H10.1 · Modelo entidad-relación:** Validar y aprobar el modelo de 5 tablas con relación muchos a muchos (`users`, `decks`, `cards`, `tags`, `deck_tags`) en `docs/PRD.md`.
+- [x] **H10.1 · Modelo entidad-relación:** Validar y aprobar el modelo de 5 tablas con relación muchos a muchos (`users`, `decks`, `cards`, `tags`, `deck_tags`) en `docs/PRD.md`.
 - [ ] **H10.2 · Migraciones SQL versionadas:** Crear las migraciones SQL en `db/migrations/` con claves primarias/foráneas, `NOT NULL`, `UNIQUE` y `CHECK` verificadas con `npm run db:reset`.
 - [ ] **H10.3 · Datos semilla (10.000 registros):** Implementar un script reproducible en `db/seed.ts` para cargar 10.000 registros de prueba en PostgreSQL.
 
@@ -137,7 +137,7 @@ Cada funcionalidad del alcance vive en su propia carpeta en `src/`, con su `*.mo
 
 ## 9. Modelo de datos
 
-Esquema inicial de 5 tablas para PostgreSQL (`users`, `decks`, `cards`, `tags` y `deck_tags`). El seguimiento de dominio vive directamente en `cards` (`mastery_level`, `times_reviewed`, `times_correct`, `last_reviewed_at`, `next_review_at`), lo que mantiene el esquema normalizado y permite calcular el progreso por mazo sin tablas redundantes en el MVP.
+Esquema relacional de 5 tablas para PostgreSQL (`users`, `decks`, `cards`, `tags` y `deck_tags`) con `decks` como entidad principal y la relación muchos a muchos (N:M) entre `decks` y `tags` resuelta mediante `deck_tags`.
 
 ```mermaid
 erDiagram
@@ -148,9 +148,8 @@ erDiagram
 
   users {
     serial id PK
-    text username UK
     text email UK
-    text password_hash
+    text name
     timestamptz created_at
   }
 
@@ -158,10 +157,11 @@ erDiagram
     serial id PK
     int user_id FK
     text title
+    text subject
     text description
-    boolean is_public
+    text status
+    int cards_count
     timestamptz created_at
-    timestamptz updated_at
   }
 
   cards {
@@ -169,12 +169,7 @@ erDiagram
     int deck_id FK
     text term
     text definition
-    text hint
     smallint mastery_level
-    int times_reviewed
-    int times_correct
-    timestamptz last_reviewed_at
-    timestamptz next_review_at
     timestamptz created_at
   }
 
@@ -192,11 +187,11 @@ erDiagram
 
 ### Restricciones clave en PostgreSQL
 
-- `users`: `email` y `username` con restricción `UNIQUE NOT NULL`.
-- `decks`: `user_id REFERENCES users(id) ON DELETE CASCADE`, `title TEXT NOT NULL`, `is_public BOOLEAN NOT NULL DEFAULT false`.
-- `cards`: `deck_id REFERENCES decks(id) ON DELETE CASCADE`, `term TEXT NOT NULL`, `definition TEXT NOT NULL`, `mastery_level SMALLINT NOT NULL DEFAULT 0 CHECK (mastery_level BETWEEN 0 AND 5)`, `times_reviewed INTEGER NOT NULL DEFAULT 0 CHECK (times_reviewed >= 0)`, `times_correct INTEGER NOT NULL DEFAULT 0 CHECK (times_correct >= 0 AND times_correct <= times_reviewed)`.
-- `tags`: `name TEXT UNIQUE NOT NULL`, `color TEXT NOT NULL DEFAULT '#7e22ce'`.
-- `deck_tags`: clave primaria compuesta `PRIMARY KEY (deck_id, tag_id)` con `ON DELETE CASCADE` en ambas claves foráneas.
+- `users`: `id SERIAL PRIMARY KEY`, `email TEXT UNIQUE NOT NULL`, `name TEXT NOT NULL`, `created_at TIMESTAMPTZ NOT NULL DEFAULT now()`.
+- `decks` *(entidad principal)*: `id SERIAL PRIMARY KEY`, `user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE`, `title TEXT NOT NULL`, `subject TEXT NOT NULL`, `description TEXT NOT NULL DEFAULT ''`, `status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('draft', 'active', 'mastered', 'archived'))`, `cards_count INTEGER NOT NULL DEFAULT 0 CHECK (cards_count >= 0)`, `created_at TIMESTAMPTZ NOT NULL DEFAULT now()`.
+- `cards`: `id SERIAL PRIMARY KEY`, `deck_id INTEGER NOT NULL REFERENCES decks(id) ON DELETE CASCADE`, `term TEXT NOT NULL`, `definition TEXT NOT NULL`, `mastery_level SMALLINT NOT NULL DEFAULT 0 CHECK (mastery_level BETWEEN 0 AND 5)`, `created_at TIMESTAMPTZ NOT NULL DEFAULT now()`.
+- `tags`: `id SERIAL PRIMARY KEY`, `name TEXT UNIQUE NOT NULL`, `color TEXT NOT NULL DEFAULT '#7e22ce'`.
+- `deck_tags` *(relación N:M)*: `PRIMARY KEY (deck_id, tag_id)`, `deck_id INTEGER NOT NULL REFERENCES decks(id) ON DELETE CASCADE`, `tag_id INTEGER NOT NULL REFERENCES tags(id) ON DELETE CASCADE`.
 
 > Nota de evolución: si en sprints avanzados se requiere historial detallado por sesión (duración y fecha de cada práctica), se puede incorporar una tabla adicional `study_sessions` mediante una migración nueva.
 
