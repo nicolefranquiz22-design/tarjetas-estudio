@@ -82,10 +82,10 @@ Seguimiento de historias del curso adaptadas a **FlashMente**:
 - [x] **H1.3 · Tres mejoras al original:** Detectar y corregir 3 problemas de accesibilidad, rendimiento o UX frente al sitio original con evidencia Lighthouse antes y después.
 
 #### Sprint 2 — Arquitectura, TypeScript y PostgreSQL
-- [ ] **H2.1 · Screaming architecture:** Organizar `src/` por funcionalidades de FlashMente (`decks`, `cards`, `tags`, `sessions`, `auth`, `reports`), actualizar `docs/arquitectura.md` y mantener `architecture.test.ts` en verde.
+- [x] **H2.1 · Screaming architecture:** Organizar `src/` por funcionalidades de FlashMente (`decks`, `cards`, `tags`, `sessions`, `auth`, `reports`), actualizar `docs/arquitectura.md` y mantener `architecture.test.ts` en verde.
 - [ ] **H2.2 · Configuración por entorno y modo DEBUG:** Gestionar variables en `.env` y logs condicionales de depuración activos solo en desarrollo.
 - [ ] **H2.3 · Build de producción:** Generar y verificar el empaquetado de producción en `dist/` con Vite en la integración continua.
-- [ ] **H2.4 · TypeScript estricto y tipos compartidos:** Definir contratos tipados con Zod en `*.model.ts` en modo `strict` y sin `any`.
+- [x] **H2.4 · TypeScript estricto y tipos compartidos:** Definir contratos tipados con Zod en `*.model.ts` en modo `strict` y sin `any`.
 - [ ] **H5.1 · API REST de mi entidad principal:** Implementar los endpoints CRUD de mazos/tarjetas en Express con validación Zod y pruebas de integración.
 - [x] **H10.1 · Modelo entidad-relación:** Validar y aprobar el modelo de 5 tablas con relación muchos a muchos (`users`, `decks`, `cards`, `tags`, `deck_tags`) en `docs/PRD.md`.
 - [x] **H10.2 · Migraciones SQL versionadas:** Crear las migraciones SQL en `db/migrations/` con claves primarias/foráneas, `NOT NULL`, `UNIQUE` y `CHECK` verificadas con `npm run db:reset`.
