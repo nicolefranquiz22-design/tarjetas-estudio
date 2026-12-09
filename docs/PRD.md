@@ -1,93 +1,190 @@
-# PRD · <Nombre de tu producto>
+# PRD · FlashMente
 
 > Documento de requisitos del producto (Product Requirements Document).
-> Complétalo en el Sprint 0 (historia H0.3) y pide la aprobación del profesor en un Issue.
-> Cada requisito funcional (RF) se convierte en un Issue con la plantilla "Historia de usuario".
+> Completado en el Sprint 0 (historia H0.3). Cada requisito funcional (RF) sirve de base para las historias de usuario del proyecto.
 
 | Campo | Valor |
 | --- | --- |
-| Alumno | |
-| Proyecto n.º | |
-| Sitio de referencia | |
-| Compañero revisor | |
-| URL desplegada | (se completa en el Sprint 5) |
+| Producto | FlashMente (`tarjetas-estudio`) |
+| Alumno | *(completar con nombre del estudiante)* |
+| Proyecto n.º | *(completar con n.º del catálogo)* |
+| Sitio de referencia | [Quizlet](https://quizlet.com) |
+| Compañero revisor | *(completar con usuario de GitHub)* |
+| URL desplegada | *(se completa en el Sprint 5)* |
 
 ## 1. Problema
 
-¿Qué problema real resuelve y a quién le duele? (3 a 5 líneas)
+Los estudiantes universitarios suelen preparar exámenes releyendo apuntes extensos de forma pasiva, lo que genera baja retención y dificultad para identificar qué conceptos realmente dominan y cuáles olvidan con frecuencia. Aunque existen herramientas de tarjetas digitales como Quizlet, muchas sobrecargan la interfaz con distracciones visuales, limitan funciones esenciales de repaso detrás de suscripciones o dificultan organizar grandes volúmenes de tarjetas propias con un seguimiento claro del progreso.
 
 ## 2. Usuarios
 
-- **Usuario principal:** quién es, qué necesita, desde qué dispositivo entra.
-- **Usuario secundario:**
+- **Usuario principal:** Estudiante universitario (18–25 años) que crea mazos de estudio por materia o parcial, repasa tarjetas en sesiones cortas desde móvil o portátil y necesita saber con rapidez qué conceptos aún debe reforzar.
+- **Usuario secundario:** Compañero de estudio o docente que consulta mazos públicos compartidos para repasar temarios comunes de una asignatura.
 
 ## 3. Objetivo y métrica de éxito
 
-Ejemplo: «Un bodeguero registra una venta en menos de 10 segundos».
+Ofrecer una aplicación web rápida y enfocada para crear mazos de tarjetas de estudio, practicar con modo repaso interactivo (*flip*) y registrar el nivel de dominio por tarjeta.
 
-## 4. Alcance del MVP
+**Métricas de éxito del MVP:**
+- Un estudiante crea un mazo con sus primeras 5 tarjetas en menos de 90 segundos.
+- En el modo repaso, voltear una tarjeta (*flip*) y registrar si se dominó o se falló responde en menos de 100 ms con retroalimentación visual inmediata.
+- Al finalizar una sesión, el usuario visualiza su porcentaje de dominio actualizado y puede repetir únicamente las tarjetas pendientes sin retrasos, incluso en bases con 10.000 tarjetas.
 
-Entre 5 y 8 funcionalidades que SÍ entran este semestre.
+## 4. Identidad visual (Cuaderno táctil / Focus Study)
 
-1.
-2.
-3.
+Definición estética base para el clon (Sprint 1) y la interfaz definitiva de los próximos sprints:
+
+| Elemento | Especificación |
+| --- | --- |
+| Concepto visual | **Cuaderno táctil / Focus Study**: superficie calmada, cálida y sin ruido visual que evoca fichas de estudio físicas sobre papel. |
+| Fondo principal | Papel cálido `#fdfbf7` (con tarjetas en blanco cálido y bordes sutiles de contraste suave). |
+| Color primario (acento / acción) | Terracota `#c2410c` para botones principales, indicadores activos y acciones clave. |
+| Color secundario (dominio / éxito) | Verde salvia `#15803d` para tarjetas dominadas, progreso positivo y confirmaciones. |
+| Tipografía | **Serif** para términos, conceptos y títulos de tarjetas (legibilidad de lectura profunda); **Sans-serif** limpia para controles, métricas y metadatos. |
+| Navegación | **Barra superior tipo cápsula** (*pill navbar*) centrada/flotante con accesos directos a Mazos, Repasar y Progreso, adaptable a móvil (375 px) y escritorio (1280 px). |
+| Interacción táctil | Animación suave de giro 3D (*flip*) al tocar o pulsar `Espacio`, y atajos de teclado para calificar dominio sin levantar las manos. |
+
+## 5. Alcance del MVP e historias principales
+
+Funcionalidades comprometidas para el semestre:
+
+1. **Gestión de usuarios y autenticación:** Registro, inicio de sesión y cierre de sesión para que cada estudiante conserve sus mazos y progreso.
+2. **Gestión de mazos (CRUD):** Crear, editar, listar, buscar, ordenar y eliminar mazos de estudio con título, descripción y visibilidad (privado/público).
+3. **Gestión de tarjetas (CRUD):** Agregar, editar y eliminar tarjetas dentro de un mazo con término (frente), definición (reverso) y pista opcional.
+4. **Etiquetas y filtrado:** Asociar múltiples etiquetas a los mazos (`tags` / `deck_tags`) y filtrar rápidamente por materia o tema.
+5. **Modo repaso interactivo (*flip*):** Sesión de estudio tarjeta a tarjeta con animación de giro, barajado, calificación (*Lo sabía* / *Repasar de nuevo*), cola de reintento para tarjetas falladas y acción de deshacer último paso.
+6. **Seguimiento de dominio y progreso:** Registro persistente del nivel de dominio (`mastery_level` de 0 a 5), conteo de repasos, aciertos y resumen de progreso por mazo.
+7. **Rendimiento y búsqueda a escala:** Ordenamiento y búsqueda propios sobre mazos y tarjetas para responder con fluidez hasta 10.000 registros.
+
+### Historias de usuario principales
+
+- **HU-01 (Crear y organizar mazos):** Como estudiante, quiero crear mazos con título, descripción y etiquetas para separar mis tarjetas por asignatura o examen.
+- **HU-02 (Administrar tarjetas):** Como estudiante, quiero añadir, editar y eliminar tarjetas con término, definición y pista dentro de un mazo para mantener mi temario actualizado.
+- **HU-03 (Modo repaso con giro):** Como estudiante, quiero estudiar un mazo volteando cada tarjeta con clic o teclado y marcar si recordé la respuesta para practicar de forma activa.
+- **HU-04 (Reencolado y deshacer en sesión):** Como estudiante, quiero que las tarjetas que fallo vuelvan a aparecer durante la sesión y poder deshacer mi última calificación si presioné el botón equivocado.
+- **HU-05 (Seguimiento de dominio):** Como estudiante, quiero ver mi nivel de dominio por tarjeta y porcentaje de avance por mazo para priorizar los temas más débiles antes de un examen.
+- **HU-06 (Búsqueda y ordenamiento rápido):** Como estudiante, quiero buscar tarjetas por término y ordenar mazos por nombre, fecha o dominio sin que la interfaz se congele.
 
 ### Funcionalidades → carpetas de `src/` (screaming architecture)
 
-Cada funcionalidad del alcance será una carpeta en `src/`. Nómbralas en inglés y en plural.
+Cada funcionalidad del alcance vive en su propia carpeta en `src/`, con su `*.model.ts`, `*.repository.ts`, `*.routes.ts`, `*.api.ts` y `*.view.ts`:
 
 | Funcionalidad | Carpeta |
 | --- | --- |
-| Ejemplo: ventas | `src/sales` |
-| | |
+| Autenticación y usuarios | `src/auth` |
+| Mazos de estudio | `src/decks` |
+| Tarjetas (frente/reverso y dominio) | `src/cards` |
+| Etiquetas y asociación con mazos | `src/tags` |
+| Modo repaso / sesiones interactivas | `src/sessions` |
+| Progreso y estadísticas de dominio | `src/reports` |
 
-## 5. Fuera de alcance
+## 6. Fuera de alcance
 
-Lo que NO vas a construir.
+- Generación automática de tarjetas mediante IA o escaneo OCR de apuntes.
+- Juegos multijugador en tiempo real (tipo *Quizlet Live*) y chats sociales.
+- Aplicaciones móviles nativas (iOS / Android); el MVP es web *responsive*.
+- Carga de audio, video o archivos pesados embebidos en tarjetas.
+- Pagos, planes de suscripción o importación masiva desde formatos propietarios de terceros.
 
--
+## 7. Requisitos funcionales
 
-## 6. Requisitos funcionales
-
-| ID | Requisito | Prioridad (alta, media, baja) |
+| ID | Requisito | Prioridad |
 | --- | --- | --- |
-| RF-01 | | |
-| RF-02 | | |
+| RF-01 | Registrar usuarios e iniciar/cerrar sesión con contraseñas cifradas (hash). | Alta |
+| RF-02 | Crear, consultar, editar y eliminar mazos de estudio asociados al usuario autenticado. | Alta |
+| RF-03 | Crear, consultar, editar y eliminar tarjetas (término, definición y pista opcional) dentro de un mazo. | Alta |
+| RF-04 | Crear etiquetas y asociar múltiples etiquetas a un mazo para filtrar el listado. | Media |
+| RF-05 | Ejecutar sesiones de modo repaso con giro (*flip*), navegación por teclado y calificación de dominio por tarjeta. | Alta |
+| RF-06 | Reencolar automáticamente las tarjetas falladas en la sesión actual y permitir deshacer la última evaluación. | Media |
+| RF-07 | Actualizar y mostrar el nivel de dominio (`mastery_level`, aciertos, repasos y próxima revisión) por tarjeta y mazo. | Alta |
+| RF-08 | Buscar y ordenar mazos/tarjetas usando algoritmos y estructuras propios sobre conjuntos grandes de datos. | Media |
 
-## 7. Requisitos no funcionales
+## 8. Requisitos no funcionales
 
-- Responsive, móvil primero (375 px y 1280 px).
+- *Responsive*, móvil primero (probado en 375 px y 1280 px).
 - Lighthouse ≥ 90 en Accesibilidad y Buenas prácticas.
+- Contraste AA verificado en la paleta Cuaderno táctil (`#fdfbf7`, `#c2410c`, `#15803d` y texto oscuro legible).
 - 0 errores en la consola del navegador.
-- Funciona con 10.000 registros sin congelarse.
+- Consultas SQL escritas a mano y parametrizadas (`$1`, `$2`) en PostgreSQL, sin ORM.
+- Validación de toda entrada HTTP con Zod y códigos de estado apropiados.
+- Funciona con 10.000 registros sin congelar la interfaz.
 
-## 8. Modelo de datos
+## 9. Modelo de datos
 
-Diagrama entidad-relación y tablas PostgreSQL con tipos, claves y restricciones.
-GitHub dibuja diagramas Mermaid; edita este ejemplo:
+Esquema inicial de 5 tablas para PostgreSQL (`users`, `decks`, `cards`, `tags` y `deck_tags`). El seguimiento de dominio vive directamente en `cards` (`mastery_level`, `times_reviewed`, `times_correct`, `last_reviewed_at`, `next_review_at`), lo que mantiene el esquema normalizado y permite calcular el progreso por mazo sin tablas redundantes en el MVP.
 
 ```mermaid
 erDiagram
-  CLIENTE ||--o{ PEDIDO : hace
-  PEDIDO ||--|{ LINEA_PEDIDO : contiene
-  PRODUCTO ||--o{ LINEA_PEDIDO : aparece_en
-  CLIENTE {
-    int id PK
-    text nombre
-    text telefono
+  users ||--o{ decks : creates
+  decks ||--o{ cards : contains
+  decks ||--o{ deck_tags : categorized_by
+  tags ||--o{ deck_tags : labels
+
+  users {
+    serial id PK
+    text username UK
+    text email UK
+    text password_hash
+    timestamptz created_at
   }
-  PEDIDO {
-    int id PK
-    int cliente_id FK
-    timestamptz creado_en
+
+  decks {
+    serial id PK
+    int user_id FK
+    text title
+    text description
+    boolean is_public
+    timestamptz created_at
+    timestamptz updated_at
+  }
+
+  cards {
+    serial id PK
+    int deck_id FK
+    text term
+    text definition
+    text hint
+    smallint mastery_level
+    int times_reviewed
+    int times_correct
+    timestamptz last_reviewed_at
+    timestamptz next_review_at
+    timestamptz created_at
+  }
+
+  tags {
+    serial id PK
+    text name UK
+    text color
+  }
+
+  deck_tags {
+    int deck_id PK,FK
+    int tag_id PK,FK
   }
 ```
 
-## 9. Reto técnico distintivo
+### Restricciones clave en PostgreSQL
 
-El que te tocó en el catálogo y cómo piensas resolverlo.
+- `users`: `email` y `username` con restricción `UNIQUE NOT NULL`.
+- `decks`: `user_id REFERENCES users(id) ON DELETE CASCADE`, `title TEXT NOT NULL`, `is_public BOOLEAN NOT NULL DEFAULT false`.
+- `cards`: `deck_id REFERENCES decks(id) ON DELETE CASCADE`, `term TEXT NOT NULL`, `definition TEXT NOT NULL`, `mastery_level SMALLINT NOT NULL DEFAULT 0 CHECK (mastery_level BETWEEN 0 AND 5)`, `times_reviewed INTEGER NOT NULL DEFAULT 0 CHECK (times_reviewed >= 0)`, `times_correct INTEGER NOT NULL DEFAULT 0 CHECK (times_correct >= 0 AND times_correct <= times_reviewed)`.
+- `tags`: `name TEXT UNIQUE NOT NULL`, `color TEXT NOT NULL DEFAULT '#c2410c'`.
+- `deck_tags`: clave primaria compuesta `PRIMARY KEY (deck_id, tag_id)` con `ON DELETE CASCADE` en ambas claves foráneas.
 
-## 10. Riesgos y preguntas abiertas
+> Nota de evolución: si en sprints avanzados se requiere historial detallado por sesión (duración y fecha de cada práctica), se puede incorporar una tabla adicional `study_sessions` mediante una migración nueva.
 
--
+## 10. Reto técnico distintivo
+
+Motor de repaso adaptativo y gestión eficiente de grandes volúmenes de tarjetas (ver [docs/reto.md](reto.md)):
+
+- **Cola de repaso adaptativa (`Queue`)**: prioriza tarjetas con menor `mastery_level` o `next_review_at` vencido y reencola en la misma sesión las respuestas falladas.
+- **Historial de deshacer (`Stack`)**: permite revertir la última calificación durante el modo repaso sin corromper contadores ni dominio.
+- **Indexación y búsqueda rápida (`HashTable`, `mergeSort` / `quickSort`, `binarySearch`)**: permite filtrar por etiqueta y buscar términos en mazos con hasta 10.000 tarjetas con tiempos de respuesta estables.
+
+## 11. Riesgos y preguntas abiertas
+
+- **Accesibilidad de la animación *flip*:** garantizar soporte para `prefers-reduced-motion` y lectores de pantalla al voltear tarjetas.
+- **Consistencia del dominio ante recargas:** decidir si cada calificación en modo repaso persiste inmediatamente vía `PATCH /api/cards/:id/review` o se sincroniza en lote con respaldo local ante cierres inesperados.
+- **Diseño de intervalos de repaso:** definir en el Sprint 3 la tabla exacta de intervalos de `next_review_at` según `mastery_level` (0 a 5).
+- **Contraste de la paleta:** validar con Lighthouse que el terracota `#c2410c` y el verde salvia `#15803d` sobre `#fdfbf7` superen el ratio de contraste AA (≥ 4.5:1) para texto normal.
