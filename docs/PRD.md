@@ -88,7 +88,7 @@ Seguimiento de historias del curso adaptadas a **FlashMente**:
 - [ ] **H2.4 · TypeScript estricto y tipos compartidos:** Definir contratos tipados con Zod en `*.model.ts` en modo `strict` y sin `any`.
 - [ ] **H5.1 · API REST de mi entidad principal:** Implementar los endpoints CRUD de mazos/tarjetas en Express con validación Zod y pruebas de integración.
 - [x] **H10.1 · Modelo entidad-relación:** Validar y aprobar el modelo de 5 tablas con relación muchos a muchos (`users`, `decks`, `cards`, `tags`, `deck_tags`) en `docs/PRD.md`.
-- [ ] **H10.2 · Migraciones SQL versionadas:** Crear las migraciones SQL en `db/migrations/` con claves primarias/foráneas, `NOT NULL`, `UNIQUE` y `CHECK` verificadas con `npm run db:reset`.
+- [x] **H10.2 · Migraciones SQL versionadas:** Crear las migraciones SQL en `db/migrations/` con claves primarias/foráneas, `NOT NULL`, `UNIQUE` y `CHECK` verificadas con `npm run db:reset`.
 - [ ] **H10.3 · Datos semilla (10.000 registros):** Implementar un script reproducible en `db/seed.ts` para cargar 10.000 registros de prueba en PostgreSQL.
 
 ### Funcionalidades → carpetas de `src/` (screaming architecture)
@@ -188,7 +188,7 @@ erDiagram
 ### Restricciones clave en PostgreSQL
 
 - `users`: `id SERIAL PRIMARY KEY`, `email TEXT UNIQUE NOT NULL`, `name TEXT NOT NULL`, `created_at TIMESTAMPTZ NOT NULL DEFAULT now()`.
-- `decks` *(entidad principal)*: `id SERIAL PRIMARY KEY`, `user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE`, `title TEXT NOT NULL`, `subject TEXT NOT NULL`, `description TEXT NOT NULL DEFAULT ''`, `status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('draft', 'active', 'mastered', 'archived'))`, `cards_count INTEGER NOT NULL DEFAULT 0 CHECK (cards_count >= 0)`, `created_at TIMESTAMPTZ NOT NULL DEFAULT now()`.
+- `decks` *(entidad principal)*: `id SERIAL PRIMARY KEY`, `user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE`, `title TEXT NOT NULL`, `subject TEXT NOT NULL`, `description TEXT NOT NULL DEFAULT ''`, `status TEXT NOT NULL DEFAULT 'activo' CHECK (status IN ('activo', 'archivado', 'borrador'))`, `cards_count INTEGER NOT NULL DEFAULT 0 CHECK (cards_count >= 0)`, `created_at TIMESTAMPTZ NOT NULL DEFAULT now()`.
 - `cards`: `id SERIAL PRIMARY KEY`, `deck_id INTEGER NOT NULL REFERENCES decks(id) ON DELETE CASCADE`, `term TEXT NOT NULL`, `definition TEXT NOT NULL`, `mastery_level SMALLINT NOT NULL DEFAULT 0 CHECK (mastery_level BETWEEN 0 AND 5)`, `created_at TIMESTAMPTZ NOT NULL DEFAULT now()`.
 - `tags`: `id SERIAL PRIMARY KEY`, `name TEXT UNIQUE NOT NULL`, `color TEXT NOT NULL DEFAULT '#7e22ce'`.
 - `deck_tags` *(relación N:M)*: `PRIMARY KEY (deck_id, tag_id)`, `deck_id INTEGER NOT NULL REFERENCES decks(id) ON DELETE CASCADE`, `tag_id INTEGER NOT NULL REFERENCES tags(id) ON DELETE CASCADE`.
