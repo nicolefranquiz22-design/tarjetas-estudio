@@ -6,10 +6,10 @@
 | Campo | Valor |
 | --- | --- |
 | Producto | FlashMente (`tarjetas-estudio`) |
-| Alumno | *(completar con nombre del estudiante)* |
-| Proyecto n.º | *(completar con n.º del catálogo)* |
+| Alumno | Nicole Franquiz (`nicolefranquiz22-design`) |
+| Proyecto n.º | 12 |
 | Sitio de referencia | [Quizlet](https://quizlet.com) |
-| Compañero revisor | *(completar con usuario de GitHub)* |
+| Compañero revisor | Vicente Castellon |
 | URL desplegada | *(se completa en el Sprint 5)* |
 
 ## 1. Problema
@@ -64,6 +64,30 @@ Funcionalidades comprometidas para el semestre:
 - **HU-04 (Reencolado y deshacer en sesión):** Como estudiante, quiero que las tarjetas que fallo vuelvan a aparecer durante la sesión y poder deshacer mi última calificación si presioné el botón equivocado.
 - **HU-05 (Seguimiento de dominio):** Como estudiante, quiero ver mi nivel de dominio por tarjeta y porcentaje de avance por mazo para priorizar los temas más débiles antes de un examen.
 - **HU-06 (Búsqueda y ordenamiento rápido):** Como estudiante, quiero buscar tarjetas por término y ordenar mazos por nombre, fecha o dominio sin que la interfaz se congele.
+
+### Historias de Usuario (HS) por Sprint
+
+Seguimiento de historias del curso adaptadas a **FlashMente**:
+
+#### Sprint 0 — Inicialización y PRD
+- [ ] **H0.1 · Curso de Platzi y examen:** Completar el curso de Programación Básica de Platzi, aprobar su examen y enlazar el certificado en el README.
+- [x] **H0.2 · Repositorio y GitHub Project:** Repositorio `tarjetas-estudio` creado desde la plantilla, `README.md` de FlashMente actualizado, `package.json` y `docker-compose.yml` configurados e Issues/Milestones iniciales listos.
+- [x] **H0.3 · PRD de mi producto:** Documento `docs/PRD.md` completado con problema, identidad visual (*Cuaderno táctil / Focus Study*), alcance del MVP, historias y modelo de datos de 5 tablas para PostgreSQL.
+
+#### Sprint 1 — Ingeniería inversa y clon táctil
+- [ ] **H1.1 · Análisis del sitio de referencia:** Analizar Quizlet con DevTools y documentar al menos 10 hallazgos y capturas en `docs/ingenieria-inversa.md`.
+- [ ] **H1.2 · Recrear 3 pantallas clave:** Construir inicio, listado de mazos y vista de estudio/detalle de FlashMente en `clon/` (HTML, CSS y JS puro, *responsive* en 375 px y 1280 px).
+- [ ] **H1.3 · Tres mejoras al original:** Detectar y corregir 3 problemas de accesibilidad, rendimiento o UX frente al sitio original con evidencia Lighthouse antes y después.
+
+#### Sprint 2 — Arquitectura, TypeScript y PostgreSQL
+- [ ] **H2.1 · Screaming architecture:** Organizar `src/` por funcionalidades de FlashMente (`decks`, `cards`, `tags`, `sessions`, `auth`, `reports`), actualizar `docs/arquitectura.md` y mantener `architecture.test.ts` en verde.
+- [ ] **H2.2 · Configuración por entorno y modo DEBUG:** Gestionar variables en `.env` y logs condicionales de depuración activos solo en desarrollo.
+- [ ] **H2.3 · Build de producción:** Generar y verificar el empaquetado de producción en `dist/` con Vite en la integración continua.
+- [ ] **H2.4 · TypeScript estricto y tipos compartidos:** Definir contratos tipados con Zod en `*.model.ts` en modo `strict` y sin `any`.
+- [ ] **H5.1 · API REST de mi entidad principal:** Implementar los endpoints CRUD de mazos/tarjetas en Express con validación Zod y pruebas de integración.
+- [ ] **H10.1 · Modelo entidad-relación:** Validar y aprobar el modelo de 5 tablas con relación muchos a muchos (`users`, `decks`, `cards`, `tags`, `deck_tags`) en `docs/PRD.md`.
+- [ ] **H10.2 · Migraciones SQL versionadas:** Crear las migraciones SQL en `db/migrations/` con claves primarias/foráneas, `NOT NULL`, `UNIQUE` y `CHECK` verificadas con `npm run db:reset`.
+- [ ] **H10.3 · Datos semilla (10.000 registros):** Implementar un script reproducible en `db/seed.ts` para cargar 10.000 registros de prueba en PostgreSQL.
 
 ### Funcionalidades → carpetas de `src/` (screaming architecture)
 
