@@ -89,7 +89,7 @@ Seguimiento de historias del curso adaptadas a **FlashMente**:
 - [ ] **H5.1 · API REST de mi entidad principal:** Implementar los endpoints CRUD de mazos/tarjetas en Express con validación Zod y pruebas de integración.
 - [x] **H10.1 · Modelo entidad-relación:** Validar y aprobar el modelo de 5 tablas con relación muchos a muchos (`users`, `decks`, `cards`, `tags`, `deck_tags`) en `docs/PRD.md`.
 - [x] **H10.2 · Migraciones SQL versionadas:** Crear las migraciones SQL en `db/migrations/` con claves primarias/foráneas, `NOT NULL`, `UNIQUE` y `CHECK` verificadas con `npm run db:reset`.
-- [ ] **H10.3 · Datos semilla (10.000 registros):** Implementar un script reproducible en `db/seed.ts` para cargar 10.000 registros de prueba en PostgreSQL.
+- [x] **H10.3 · Datos semilla (10.000 registros):** Implementar un script reproducible en `db/seed.ts` para cargar 10.000 registros de prueba en PostgreSQL.
 
 ### Funcionalidades → carpetas de `src/` (screaming architecture)
 
