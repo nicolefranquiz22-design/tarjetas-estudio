@@ -1,7 +1,7 @@
 {
-  "name": "mi-producto",
+  "name": "tarjetas-estudio",
   "version": "0.1.0",
-  "description": "Proyecto de Lenguaje de Programación · cambia este texto por la descripción de tu producto",
+  "description": "FlashMente · Aplicación de tarjetas de estudio interactivas inspirada en Quizlet",
   "private": true,
   "type": "module",
   "engines": {
