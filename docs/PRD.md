@@ -83,8 +83,8 @@ Seguimiento de historias del curso adaptadas a **FlashMente**:
 
 #### Sprint 2 — Arquitectura, TypeScript y PostgreSQL
 - [x] **H2.1 · Screaming architecture:** Organizar `src/` por funcionalidades de FlashMente (`decks`, `cards`, `tags`, `sessions`, `auth`, `reports`), actualizar `docs/arquitectura.md` y mantener `architecture.test.ts` en verde.
-- [ ] **H2.2 · Configuración por entorno y modo DEBUG:** Gestionar variables en `.env` y logs condicionales de depuración activos solo en desarrollo.
-- [ ] **H2.3 · Build de producción:** Generar y verificar el empaquetado de producción en `dist/` con Vite en la integración continua.
+- [x] **H2.2 · Configuración por entorno y modo DEBUG:** Gestionar variables en `.env` y logs condicionales de depuración activos solo en desarrollo.
+- [x] **H2.3 · Build de producción:** Generar y verificar el empaquetado de producción en `dist/` con Vite en la integración continua.
 - [x] **H2.4 · TypeScript estricto y tipos compartidos:** Definir contratos tipados con Zod en `*.model.ts` en modo `strict` y sin `any`.
 - [x] **H5.1 · API REST de mi entidad principal:** Implementar los endpoints CRUD de mazos/tarjetas en Express con validación Zod y pruebas de integración.
 - [x] **H10.1 · Modelo entidad-relación:** Validar y aprobar el modelo de 5 tablas con relación muchos a muchos (`users`, `decks`, `cards`, `tags`, `deck_tags`) en `docs/PRD.md`.
